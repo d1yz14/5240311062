@@ -1,0 +1,88 @@
+abstract class Penumpang {
+    protected String nama;
+    protected String noTiket;
+
+    public Penumpang(String nama, String noTiket) {
+        this.nama = nama;
+        this.noTiket = noTiket;
+    }
+
+    public abstract double hitungHargaTiket();
+
+    public void tampilkanData() {
+        System.out.println("Nama        : " + nama);
+        System.out.println("No Tiket    : " + noTiket);
+        System.out.println("Harga Tiket : Rp " + hitungHargaTiket());
+    }
+}
+
+
+class PenumpangReguler extends Penumpang {
+
+    public PenumpangReguler(String nama, String noTiket) {
+        super(nama, noTiket);
+    }
+
+    @Override
+    public double hitungHargaTiket() {
+        return 100000;
+    }
+}
+
+class PenumpangVIP extends Penumpang {
+
+    public PenumpangVIP(String nama, String noTiket) {
+        super(nama, noTiket);
+    }
+
+    @Override
+    public double hitungHargaTiket() {
+        return 150000;
+    }
+}
+
+import java.util.Scanner;
+
+class InputPenumpang {
+    protected Scanner a = new Scanner(System.in);
+}
+
+
+import java.util.Scanner;
+
+
+class main extends InputPenumpang {
+    public static void main(String[] args) {
+        Scanner a = new Scanner(System.in);
+
+        System.out.print("nama penumpang \t : ");
+        String nama = a.nextLine();
+
+        System.out.print("No Tiket \t : ");
+        String noTiket = a.nextLine();
+        
+        System.out.println("data jenis tiket");
+        System.out.print("1.Reguler \n2.VIP \njenis : ");
+        
+        int jenis = a.nextInt();
+
+        
+        Penumpang p;
+
+switch (jenis) {
+    case 1:
+        p = new PenumpangReguler(nama, noTiket);
+        break;
+    case 2:
+        p = new PenumpangVIP(nama, noTiket);
+        break;
+    default:
+        System.out.println("Pilihan tidak valid");
+        return;
+}
+
+        System.out.println("\nDATA PENUMPANG");
+        
+        p.tampilkanData();
+    }
+}
